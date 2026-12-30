@@ -1,0 +1,31 @@
+name: Build Midnight Pursuit NYC
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download game files
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install game dependencies
+        run: npm install
+
+      - name: Build Windows game
+        run: npm run build:windows
+
+      - name: Upload Windows game
+        uses: actions/upload-artifact@v4
+        with:
+          name: Midnight-Pursuit-NYC-Windows
+          path: dist/
