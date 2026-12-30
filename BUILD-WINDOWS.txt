@@ -1,0 +1,27 @@
+MIDNIGHT PURSUIT NYC - WINDOWS BUILD
+
+IMPORTANT: Build this on a Windows PC. This folder contains your existing HTML game wrapped as a desktop app. Three.js is installed locally through npm, so the finished app does not need to download the 3D engine from a CDN at launch.
+
+1. Install Node.js LTS from https://nodejs.org/ (choose the Windows installer).
+2. Extract this ZIP to a normal folder, e.g. Desktop\Midnight-Pursuit-NYC-Windows.
+3. Open that folder in File Explorer.
+4. Click the address bar, type cmd, and press Enter.
+5. In the Command Prompt window, run:
+
+   npm install
+
+6. When that finishes, test the game:
+
+   npm start
+
+7. If the game works, build the Windows downloads:
+
+   npm run build:windows
+
+8. Find the finished files in the dist folder:
+   - Midnight Pursuit NYC Setup 1.0.0.exe (installer)
+   - Midnight Pursuit NYC 1.0.0.exe (portable build; exact filename may vary)
+
+For itch.io, upload the installer or portable EXE as a Windows downloadable file. Do NOT tick the HTML/browser-play option.
+
+If Windows SmartScreen warns about an unknown publisher, that can happen because the app is not code-signed. Only run builds you created and trust.

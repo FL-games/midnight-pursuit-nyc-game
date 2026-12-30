@@ -1,0 +1,42 @@
+{
+  "name": "midnight-pursuit-nyc",
+  "version": "1.0.0",
+  "description": "Midnight Pursuit NYC - 3D police chase driving game",
+  "main": "main.cjs",
+  "author": "Midnight Pursuit NYC",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "build:windows": "electron-builder --win nsis portable"
+  },
+  "dependencies": {
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.midnightpursuitnyc.game",
+    "productName": "Midnight Pursuit NYC",
+    "asar": true,
+    "files": [
+      "index.html",
+      "main.cjs",
+      "package.json",
+      "node_modules/three/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": ["nsis", "portable"]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
